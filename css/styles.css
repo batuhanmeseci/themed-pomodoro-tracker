@@ -4,8 +4,9 @@
   --leaf: #a3b18a;
   --glass-bg: rgba(255, 255, 255, 0.15);
   --glass-border: rgba(255, 255, 255, 0.2);
-  --text-light: #fefae0;
+  --text-light: #efeaca;
   --text-dark: #283618;
+  --text-normal: rgba(248, 228, 198, 0.9);
 }
 
 * {
@@ -35,8 +36,13 @@ header h1 {
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
   font-size: 2.2rem;
-  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
   margin: 0;
+}
+
+header h1:hover {
+  transform: scale(1.01);
+  filter: brightness(1.01);
+  color: var(--text-light);
 }
 
 .btn-settings {
@@ -49,6 +55,11 @@ header h1 {
   color: white;
   cursor: pointer;
   font-size: 0.8rem;
+}
+
+.btn-settings:hover {
+  background: var(--glass-border);
+  color: var(--text-light);
 }
 
 .timer-block {
@@ -100,12 +111,13 @@ header h1 {
 }
 
 .controls button:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
   filter: brightness(1.2);
 }
 
 #btn-pause {
   background: rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
 }
 
 #btn-reset {
@@ -129,14 +141,20 @@ header h1 {
   margin-bottom: 1.5rem;
 }
 
+.task-add button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+  color: var(--text-dark);
+}
+
 .task-add input {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid var(--glass-border);
-  color: white;
   border-radius: 12px;
   padding: 0.7rem 1rem;
   flex: 1;
   font-family: inherit;
+  color: var(--text-normal);
 }
 
 .task-add button {
@@ -157,9 +175,16 @@ header h1 {
   padding: 0.8rem 0;
 }
 
+.task-item:hover {
+  transform: scale(1.01);
+  filter: brightness(1.01);
+  color: var(--text-dark);
+}
+
 .task-item span {
   flex: 1;
   font-size: 0.95rem;
+  color: var(--text-normal);
 }
 
 .task-item.done span {
@@ -183,7 +208,7 @@ header h1 {
 }
 
 .delete-btn:hover {
-  color: #ffadad;
+  color: #ae7431;
 }
 
 .task-list {
@@ -200,14 +225,16 @@ header h1 {
 
 /* Settings Panel */
 .settings {
-  background: white;
+  background: rgba(255, 244, 229, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   color: var(--text-dark);
   padding: 1.5rem;
   border-radius: 24px;
   max-width: 420px;
   width: 90%;
   position: absolute;
-  top: 15%;
+  top: 20%;
   z-index: 100;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
@@ -227,6 +254,9 @@ header h1 {
 }
 
 .settings input {
+  background: rgba(251, 244, 234, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   width: 100%;
   padding: 5px;
   margin-top: 5px;
@@ -239,8 +269,15 @@ header h1 {
   margin-top: 15px;
   padding: 10px;
   background: var(--moss);
-  color: white;
+  color: var(--text-normal);
   border: none;
   border-radius: 10px;
   cursor: pointer;
+  font-weight: 700;
+  font-family: 'Quicksand', sans-serif;
+}
+.btn-apply:hover {
+  transform: scale(1.01);
+  filter: brightness(1.01);
+  color: var(--text-light);
 }
