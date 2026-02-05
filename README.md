@@ -52,6 +52,15 @@ Then visit `http://localhost:8000` (or the URL your server shows).
 - CSS custom properties for theming (moss, bark, leaf, glass colors)
 - `localStorage` for persisting the task list
 
+## Next Steps
+
+- Adding spotify widget and sound playing with toggle buttons on top
+- fixing the settings bug
+- adding task historu
+- notification sound
+- theme change button and a list of new themes ( city, cafe etc.)
+
 ## License
 
 Use and modify as you like.
+
