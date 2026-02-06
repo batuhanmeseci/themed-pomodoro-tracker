@@ -1,5 +1,6 @@
 (function () {
   const STORAGE_KEY = 'forest_tasks';
+  const SETTINGS_KEY = 'forest_settings';
   const timerBlock = document.getElementById('timer-block');
   const phaseLabel = document.getElementById('phase-label');
   const timeDisplay = document.getElementById('time-display');
@@ -11,11 +12,15 @@
   const taskListEl = document.getElementById('task-list');
   const taskEmptyMsg = document.getElementById('task-empty');
 
+  const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+  const defaultWork = savedSettings.workDuration ?? 25;
+  const defaultBreak = savedSettings.shortBreak ?? 5;
+
   let state = {
     phase: 'work',
-    remainingSeconds: 25 * 60,
-    workDuration: 25,
-    shortBreak: 5,
+    remainingSeconds: defaultWork * 60,
+    workDuration: defaultWork,
+    shortBreak: defaultBreak,
     running: false,
     intervalId: null
   };
@@ -122,6 +127,10 @@
     state.workDuration = parseInt(document.getElementById('work-duration').value) || 25;
     state.shortBreak = parseInt(document.getElementById('short-break').value) || 5;
     state.remainingSeconds = state.workDuration * 60;
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      workDuration: state.workDuration,
+      shortBreak: state.shortBreak
+    }));
     renderTimer();
     document.getElementById('settings-panel').classList.add('hidden');
   };
@@ -134,7 +143,9 @@
     }
   });
 
-  // Initial Load
+  // Initial Load — restore settings inputs from saved values
+  document.getElementById('work-duration').value = state.workDuration;
+  document.getElementById('short-break').value = state.shortBreak;
   renderTimer();
   renderTasks();
 })();
